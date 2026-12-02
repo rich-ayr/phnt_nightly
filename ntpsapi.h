@@ -3588,6 +3588,7 @@ NtQueueApcThreadEx2(
 #define ProcThreadAttributeTrustedApp 29
 #define ProcThreadAttributeSveVectorLength 30
 #define ProcThreadAttributeSmeVectorLength 31                   // since 25H2
+#define ProcThreadAttributeIsolationConfiguration 36            // in SECURITY_ISOLATION_CONFIGURATION // since 24H2
 
 #ifndef PROC_THREAD_ATTRIBUTE_EXTENDED_FLAGS
 #define PROC_THREAD_ATTRIBUTE_EXTENDED_FLAGS \
@@ -3624,6 +3625,10 @@ NtQueueApcThreadEx2(
 #ifndef PROC_THREAD_ATTRIBUTE_TRUSTED_APP
 #define PROC_THREAD_ATTRIBUTE_TRUSTED_APP \
     ProcThreadAttributeValue(ProcThreadAttributeTrustedApp, FALSE, TRUE, FALSE)
+#endif
+#ifndef PROC_THREAD_ATTRIBUTE_ISOLATION_CONFIGURATION
+#define PROC_THREAD_ATTRIBUTE_ISOLATION_CONFIGURATION \
+    ProcThreadAttributeValue(ProcThreadAttributeIsolationConfiguration, FALSE, TRUE, FALSE)
 #endif
 
 // private
